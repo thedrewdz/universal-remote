@@ -6,13 +6,15 @@
 #include <NowService.h>
 #include <NowServer.h>
 
-#include "user_interface.h"
+#include "UI/ui_service.h"
 #include "debug.h"
 #include "ESP32Encoder.h"
+#include "message_bus.h"
+#include "ur_msg.h"
 
 using namespace ace_button;
 
-constexpr uint8_t BTN_PINS[] = {22, 23, 26, 4, 34, 35, 36}; // 34/35/36 need external pull-ups, 26 - rotaty encoder
+constexpr uint8_t BTN_PINS[] = {34, 4, 35, 22, 36, 23, 26}; // 34/35/36 need external pull-ups, 26 - rotaty encoder
 
 constexpr int LED_1 = 16;
 constexpr int LED_2 = 17;
@@ -22,11 +24,12 @@ constexpr int ENC_B = 19;
 AceButton buttons[sizeof(BTN_PINS)];
 ESP32Encoder encoder;
 NowService *service;
-UserInterface ui;
+UIService ui;
 
 String _macAddress;
 uint8_t _macPointer[6];
 
+int8_t encoderValue = 0;
 bool bound = false;
 
 typedef struct
@@ -43,6 +46,7 @@ void handleEvent(AceButton *b, uint8_t eventType, uint8_t /*buttonState*/);
 void onPeerFound(String info);
 void onDataReceived(uint8_t *data, int length);
 void serviceThread(void *pvParameters);
+void sendData(uint8_t pin, bool down, bool up, bool click, bool doubleClick, bool hold);
 
 #pragma endregion Templates
 
@@ -98,6 +102,7 @@ void setup()
     xTaskCreatePinnedToCore(serviceThread, "Worker Loop", 2048, NULL, 1, NULL, 0);
 
     printDebug("Setup complete.", 0);
+    ui.dispatch({UIAction::Navigate, "init"});
 }
 
 void loop()
@@ -107,21 +112,21 @@ void loop()
         b.check(); // non-blocking; call as often as possible
 
     //  check the encoder
-    static long last = 0;
-    long v = encoder.getCount();
-    if (v != last)
+    int8_t v = encoder.getCount();
+    if (v != encoderValue)
     {
         Serial.println(v);
-        last = v;
+        encoderValue = v;
     }
 
     //  get messages
     rxMsg msg;
     if (xQueueReceive(rxQ, &msg, 0) == pdTRUE)
     {
-        char cc[msg.len];
-        memcpy(cc, msg.data, msg.len);
-        printDebug("Data Received! (" + String(msg.len) + ")", 1);
+        uint8_t d[msg.len];
+        memcpy(d, msg.data, msg.len);
+        MessageBus &messageBus = MessageBus::getInstance();
+        messageBus.dispatch(d, msg.len);
     }
 
     ui.render();
@@ -142,6 +147,10 @@ void onPeerFound(String info)
     Serial.println("**** NOW BOUND: " + info);
     bound = true;
     digitalWrite(LED_1, HIGH);
+    MessageBus &messageBus = MessageBus::getInstance();
+    uint8_t d[info.length()];
+    memcpy(d, info.c_str(), info.length());
+    messageBus.dispatch(d, info.length());
 }
 
 void onDataReceived(uint8_t *data, int length)
@@ -157,24 +166,59 @@ void onDataReceived(uint8_t *data, int length)
 void handleEvent(AceButton *b, uint8_t eventType, uint8_t /*buttonState*/)
 {
     uint8_t pin = b->getPin();
+    bool isDown = false, isUp = false, isClicked = false, isDouble = false, isHold = false;
     switch (eventType)
     {
     case AceButton::kEventPressed:
-        Serial.printf("PRESSED %u\n", pin);
+        isDown = true;
         break;
     case AceButton::kEventReleased:
-        Serial.printf("RELEASED %u\n", pin);
+        isUp = true;
         break;
     case AceButton::kEventClicked:
-        Serial.printf("CLICK %u\n", pin);
+        isDown = isClicked = true;
         break;
     case AceButton::kEventDoubleClicked:
-        Serial.printf("DOUBLE %u\n", pin);
+        isDown = isClicked = isDouble = true;
         break;
     case AceButton::kEventLongPressed:
-        Serial.printf("LONG %u\n", pin);
+        isDown = isClicked = isHold = true;
         break;
     }
+    sendData(pin, isDown, isUp, isClicked, isDouble, isHold);
 }
 
 #pragma endregion Callback / Event
+
+#pragma region Send/Receive Button Data
+
+void sendData(uint8_t pin, bool isDown, bool isUp, bool isClicked, bool isDouble, bool isHold)
+{
+    //  find the button's index
+    uint8_t index = 0;
+    for (uint8_t i = 0; i < 7; i++)
+    {
+        if (BTN_PINS[i] == pin)
+        {
+            index = i;
+            break;
+        }
+    }
+    //  create the data 
+    URMsg msg;
+    msg.button = index;
+    msg.isDown = isDown;
+    msg.isUp = isUp;
+    msg.isClicked = isClicked;
+    msg.isDouble = isDouble;
+    msg.isHold = isHold;
+    msg.encoder = encoderValue;
+    printDebug("    (sendData) Sending: " + String(index) + ", " + String(isDown) + ", " + String(isUp) + ", " + String(isClicked) + ", " + String(isDouble) + ", " + String(isHold) + ", Encoder: " + String(encoderValue), 1);
+    //  send it
+    int len = sizeof(URMsg);
+    uint8_t buffer[sizeof(len)];
+    memcpy(buffer, &msg, len);
+    service->sendData(buffer, len);
+}
+
+#pragma endregion Send/Receive Button Data
