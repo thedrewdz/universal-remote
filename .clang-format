@@ -1,0 +1,24 @@
+# .clang-format
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+
+# Braces: Allman (always on the next line)
+BreakBeforeBraces: Allman
+
+# Keep single-statement ifs on one line (no braces):
+AllowShortIfStatementsOnASingleLine: true
+
+# But never collapse braced things onto one line:
+AllowShortBlocksOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortLoopsOnASingleLine: true   # loops can stay inline if they’re single-statement and unbraced
+
+# Misc quality-of-life
+SpaceBeforeParens: ControlStatements
+PointerAlignment: Left
+DerivePointerAlignment: false
+SortIncludes: true
+ReflowComments: true

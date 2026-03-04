@@ -1,7 +1,7 @@
-#include "ui_service.h"
 #include "connect_state.h"
-#include "msg.h"
 #include "message_bus.h"
+#include "msg.h"
+#include "ui_service.h"
 
 ConnectState::ConnectState()
 {
@@ -14,17 +14,17 @@ ConnectState::~ConnectState()
 
 void ConnectState::onEnter()
 {
-    MessageBus &mb = MessageBus::getInstance();
+    MessageBus& mb = MessageBus::getInstance();
     mb.add(this);
 }
 
 void ConnectState::onExit()
 {
-    MessageBus &mb = MessageBus::getInstance();
+    MessageBus& mb = MessageBus::getInstance();
     mb.remove(this);
 }
 
-void ConnectState::build(lv_obj_t *scr, int16_t width, int16_t height)
+void ConnectState::build(lv_obj_t* scr, int16_t width, int16_t height)
 {
     // Big centered label
     label = lv_label_create(scr);
@@ -34,26 +34,19 @@ void ConnectState::build(lv_obj_t *scr, int16_t width, int16_t height)
     lv_obj_center(label);
 }
 
-void ConnectState::dispatch(uint8_t *data, int length)
+void ConnectState::dispatch(uint8_t type, uint8_t* data, int length)
 {
     printDebug("    (ConnectState.dispatch) data recevied.", 1);
+    if (type != MSG_TYPE_CLIENT_DATA) return;
+
     //  deserialize incoming data
-    char buffer[242];
+    char buffer[PAYLOAD_SIZE];
     uint16_t n = length;
-    if (validate(data, length))
-    {
-        const Msg *m = reinterpret_cast<const Msg *>(data);
-        //  get the text from the payload
-        n = m->length;
-        if (n > 242)
-            n = 242;
-        memcpy(buffer, m->payload, n);
-    }
-    else
-    {
-        //  message is likely just info text
-        memcpy(buffer, data, n);
-    }
+    const Msg* m = reinterpret_cast<const Msg*>(data);
+    //  get the text from the payload
+    n = m->length;
+    if (n > PAYLOAD_SIZE) n = PAYLOAD_SIZE;
+    memcpy(buffer, m->payload, n);
     //  make sure its null terminated
     buffer[n] = '\0';
     //  show us
@@ -74,12 +67,10 @@ void ConnectState::dispatch(uint8_t *data, int length)
 
 void ConnectState::update(unsigned long t)
 {
-    if (!ready)
-        return;
+    if (!ready) return;
     unsigned long elapsed = t - start;
     //  after 5 seconds navigate to the connect view
-    if (elapsed < 5000)
-        return;
+    if (elapsed < 5000) return;
     //  prevent this being called more than once for whatever reason
     ready = false;
     ctrl_->dispatch({UIAction::Navigate, "home"});

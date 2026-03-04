@@ -22,7 +22,7 @@ public:
 
     void add(IMessageHandler *handler);
     void remove(IMessageHandler *handler);
-    void dispatch(uint8_t *data, int length);
+    void dispatch(uint8_t type, uint8_t *data, int length);
 };
 
 #endif // MESSAGE_BUS_H

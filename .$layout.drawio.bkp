@@ -1,0 +1,91 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
+  <diagram name="Page-1" id="zX8rMuXiyRBDeXNoj6p0">
+    <mxGraphModel dx="888" dy="550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="291" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-1" value="" style="whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="480" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-17" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="125" y="240" width="65" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-16" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="125" y="300" width="125" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-15" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="140" y="240" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="80" y="60" width="45" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-13" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="515" y="60" width="45" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-10" value="jog button" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=bottom;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="130" y="320" width="110" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-2" value="title" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;fontColor=#333333;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="480" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-3" value="jog function" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#CCCCCC;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="155" y="255" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-4" value="hard button 1" style="rounded=1;whiteSpace=wrap;html=1;horizontal=0;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="85" y="65" width="35" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-5" value="hard button 3" style="rounded=1;whiteSpace=wrap;html=1;horizontal=0;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="85" y="165" width="35" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-6" value="hard button 5" style="rounded=1;whiteSpace=wrap;html=1;horizontal=0;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="85" y="265" width="35" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-7" value="hard button 2" style="rounded=1;whiteSpace=wrap;html=1;horizontal=0;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="65" width="35" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-8" value="hard button 4" style="rounded=1;whiteSpace=wrap;html=1;horizontal=0;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="165" width="35" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-9" value="hard button 6" style="rounded=1;whiteSpace=wrap;html=1;horizontal=0;strokeColor=#CCCCCC;" vertex="1" parent="1">
+          <mxGeometry x="520" y="265" width="35" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-18" value="soft button 8" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="130" y="65" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-19" value="soft button 9" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="130" y="125" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-20" value="soft button 10" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="130" y="185" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-21" value="soft button 7" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="440" y="65" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-22" value="soft button 6" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="440" y="125" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-23" value="soft button 5" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="440" y="185" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-24" value="soft button 4" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="440" y="245" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-25" value="soft button 3" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="440" y="305" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-26" value="soft button 2" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="360" y="305" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-27" value="soft button 1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#B3B3B3;" vertex="1" parent="1">
+          <mxGeometry x="280" y="305" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-28" value="main window" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="207" y="65" width="223" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="eoHHWBzfgEmuj9e9hzRF-29" value="sub window" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="245" width="170" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

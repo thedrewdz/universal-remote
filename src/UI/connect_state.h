@@ -20,5 +20,5 @@ public:
     void update(unsigned long t) override;
     
     //  IMessageHandlers interface
-    void dispatch(uint8_t *data, int length) override;
+    void dispatch(uint8_t type, uint8_t *data, int length) override;
 };

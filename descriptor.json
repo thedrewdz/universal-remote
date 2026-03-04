@@ -1,0 +1,56 @@
+{
+	"version": 1,
+	"title": "Hexapod",
+	"layout": {
+		"type": "UI_LAYOUT_GRID",
+		"columns": 5,
+		"rows": 5,
+		"rows": [
+			50,
+			50,
+			50,
+			50,
+			-1
+		],
+		"columns": [
+			50,
+			50,
+			50,
+			50,
+			-1
+		],
+		"widgets": [
+			{
+				"widget_id": 0,
+				"type": "UI_TYPE_HARD",
+				"btn_id": 0
+			},
+			{
+				"widget_id": 1,
+				"type": "UI_TYPE_HARD",
+				"btn_id": 1
+			},
+			{
+				"widget_id": 2,
+				"type": "UI_TYPE_SOFT",
+				"title": "Click Me!",
+				"location": {
+					"column": 0,
+					"row": 0,
+					"columnSpan": 0,
+					"rowSpan": 0
+				}
+			},
+			{
+				"widget_id": 3,
+				"type": "UI_TYPE_TEXT",
+				"location": {
+					"column": 1,
+					"row": 1,
+					"columnSpan": 3,
+					"rowSpan": 3
+				}
+			}
+		]
+	}
+}

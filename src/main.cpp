@@ -11,6 +11,7 @@
 #include "ESP32Encoder.h"
 #include "message_bus.h"
 #include "ur_msg.h"
+#include "message_service.h"
 
 using namespace ace_button;
 
@@ -125,8 +126,10 @@ void loop()
     {
         uint8_t d[msg.len];
         memcpy(d, msg.data, msg.len);
-        MessageBus &messageBus = MessageBus::getInstance();
-        messageBus.dispatch(d, msg.len);
+        // MessageBus &messageBus = MessageBus::getInstance();
+        // messageBus.dispatch(d, msg.len);
+        MessageService &messageService = MessageService::getInstance();
+        messageService.messageReceived(d, msg.len);
     }
 
     ui.render();

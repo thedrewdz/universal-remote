@@ -38,7 +38,7 @@ void MessageBus::remove(IMessageHandler *handler)
     }
 }
 
-void MessageBus::dispatch(uint8_t *data, int length)
+void MessageBus::dispatch(uint8_t type, uint8_t *data, int length)
 {
     //  no listeners
     if (_handlers.size() == 0) 
@@ -50,6 +50,6 @@ void MessageBus::dispatch(uint8_t *data, int length)
     for (IMessageHandler *handler : _handlers)
     {
         if (handler == nullptr) continue;
-        handler->dispatch(data, length);
+        handler->dispatch(type, data, length);
     }
 }
